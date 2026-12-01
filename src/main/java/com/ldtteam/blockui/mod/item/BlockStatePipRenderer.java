@@ -21,7 +21,8 @@ import net.minecraft.client.renderer.block.model.BlockDisplayContext;
 import net.minecraft.client.renderer.blockentity.state.BlockEntityRenderState;
 import net.minecraft.client.renderer.chunk.ChunkSectionLayer;
 import net.minecraft.client.renderer.item.ItemStackRenderState;
-import net.minecraft.client.renderer.SubmitNodeCollector;
+import net.minecraft.client.renderer.MultiBufferSource.BufferSource;
+import net.minecraft.client.renderer.feature.FeatureRenderDispatcher;
 import net.minecraft.client.renderer.state.gui.pip.PictureInPictureRenderState;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.client.resources.model.cuboid.ItemTransform;
@@ -65,6 +66,11 @@ public class BlockStatePipRenderer extends PictureInPictureRenderer<BlockStateRe
     /** Animation tick (50 ms, the client tick that advances sprite animations) the texture was last drawn in. */
     private long lastRenderTick = Long.MIN_VALUE;
 
+    public BlockStatePipRenderer(final BufferSource bufferSource)
+    {
+        super(bufferSource);
+    }
+
     @Override
     public Class<BlockStateRenderState> getRenderStateClass()
     {
@@ -72,10 +78,11 @@ public class BlockStatePipRenderer extends PictureInPictureRenderer<BlockStateRe
     }
 
     @Override
-    protected void renderToTexture(final BlockStateRenderState renderState,
-        final PoseStack poseStack,
-        final SubmitNodeCollector submitNodeCollector)
+    protected void renderToTexture(final BlockStateRenderState renderState, final PoseStack poseStack)
     {
+        // Port 26.1.2: no SubmitNodeCollector parameter yet, submit to the feature dispatcher and flush at the end.
+        final FeatureRenderDispatcher featureRenderDispatcher = Minecraft.getInstance().gameRenderer.getFeatureRenderDispatcher();
+        final var submitNodeCollector = featureRenderDispatcher.getSubmitNodeStorage();
         final BlockStateRenderingData data = renderState.data;
         if (lastData != data)
         {
@@ -96,7 +103,7 @@ public class BlockStatePipRenderer extends PictureInPictureRenderer<BlockStateRe
         poseStack.last().mulPose(renderState.itemModel().firstLayer().localTransform);
 
         // render block and BE
-        Minecraft.getInstance().gameRenderer.lighting().setupFor(Lighting.Entry.ITEMS_FLAT);
+        Minecraft.getInstance().gameRenderer.getLighting().setupFor(Lighting.Entry.ITEMS_FLAT);
         final int light = LightCoordsUtil.pack(15, 15);
         renderState.blockModel.submit(poseStack, submitNodeCollector, light, OverlayTexture.NO_OVERLAY, 0);
 
@@ -150,6 +157,7 @@ public class BlockStatePipRenderer extends PictureInPictureRenderer<BlockStateRe
         }
 
         poseStack.popPose();
+        featureRenderDispatcher.renderAllFeatures();
     }
 
     private void renderFluid(final BlockStateRenderingData data,
@@ -359,12 +367,6 @@ public class BlockStatePipRenderer extends PictureInPictureRenderer<BlockStateRe
 
         @Override
         public VertexConsumer setUv2(final int u, final int v)
-        {
-            return this;
-        }
-
-        @Override
-        public VertexConsumer setUv3(final float u, final float v)
         {
             return this;
         }

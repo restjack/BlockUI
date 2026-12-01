@@ -13,7 +13,7 @@ import net.minecraft.core.particles.ParticleOptions;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundSource;
-import net.minecraft.util.Continuation;
+import net.minecraft.util.AbortableIterationConsumer.Continuation;
 import net.minecraft.util.random.WeightedList;
 import net.minecraft.world.TickRateManager;
 import net.minecraft.world.attribute.EnvironmentAttributeSystem;
@@ -23,6 +23,7 @@ import net.minecraft.world.damagesource.DamageSources;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.flag.FeatureFlagSet;
+import net.minecraft.world.item.alchemy.PotionBrewing;
 import net.minecraft.world.item.crafting.RecipeAccess;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.ExplosionDamageCalculator;
@@ -33,6 +34,7 @@ import net.minecraft.world.level.biome.BiomeManager;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.block.entity.FuelValues;
 import net.minecraft.world.level.block.entity.TickingBlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.border.WorldBorder;
@@ -106,7 +108,6 @@ public class FakeLevel<SOURCE extends IFakeLevelBlockGetter> extends Level
     protected final ModelDataManager modelDataManager;
     protected FakeLevelEntityGetterAdapter levelEntityGetter = FakeLevelEntityGetterAdapter.EMPTY;
     protected List<PartEntity<?>> dragonParts = List.of();
-    private int nextEntityId = 1;
     // TODO: this is currently manually filled by class user - ideally if not filled yet this should get constructed from levelSource
     // manually
     protected Map<BlockPos, BlockEntity> blockEntities = Collections.emptyMap();
@@ -232,17 +233,6 @@ public class FakeLevel<SOURCE extends IFakeLevelBlockGetter> extends Level
     {
         levelEntityGetter = entities.isEmpty() ? FakeLevelEntityGetterAdapter.EMPTY : FakeLevelEntityGetterAdapter.ofEntities(entities);
         dragonParts = entities.stream().filter(Entity::isMultipartEntity).map(Entity::getParts).flatMap(Arrays::stream).toList();
-    }
-
-    /**
-     * Since 26.x every entity needs a non-zero id before it is registered with an
-     * {@link net.minecraft.world.level.entity.EntityLookup}. Client/server levels allocate ids, the base Level
-     * returns zero, so entities created in this fake level (e.g. blueprint entities) get ids here.
-     */
-    @Override
-    public int getNextEntityId()
-    {
-        return nextEntityId++;
     }
 
     // ========================================
@@ -522,6 +512,12 @@ public class FakeLevel<SOURCE extends IFakeLevelBlockGetter> extends Level
     }
 
     @Override
+    public PotionBrewing potionBrewing()
+    {
+        return realLevel().potionBrewing();
+    }
+
+    @Override
     public ClockManager clockManager()
     {
         return realLevel().clockManager();
@@ -543,6 +539,12 @@ public class FakeLevel<SOURCE extends IFakeLevelBlockGetter> extends Level
     public EnvironmentAttributeSystem environmentAttributes()
     {
         return realLevel().environmentAttributes();
+    }
+
+    @Override
+    public FuelValues fuelValues()
+    {
+        return realLevel().fuelValues();
     }
 
     // ========================================

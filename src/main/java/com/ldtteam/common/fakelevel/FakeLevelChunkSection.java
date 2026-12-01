@@ -6,6 +6,7 @@ import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.biome.BiomeResolver;
+import net.minecraft.world.level.biome.Climate.Sampler;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.chunk.LevelChunkSection;
 import net.minecraft.world.level.chunk.PalettedContainer;
@@ -18,9 +19,6 @@ import java.util.function.Predicate;
  */
 public class FakeLevelChunkSection extends LevelChunkSection
 {
-    private static final int SECTION_WIDTH = 16;
-    private static final int SECTION_HEIGHT = 16;
-
     private final FakeLevel<?> fakeLevel;
     private final int yIdx;
     private final ChunkPos chunkPos;
@@ -150,7 +148,7 @@ public class FakeLevelChunkSection extends LevelChunkSection
     }
 
     @Override
-    public void fillBiomesFromNoise(BiomeResolver p_282075_, int p_282310_, int p_281510_, int p_283057_)
+    public void fillBiomesFromNoise(BiomeResolver p_282075_, Sampler p_283084_, int p_282310_, int p_281510_, int p_283057_)
     {
         // Noop
     }

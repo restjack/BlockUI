@@ -2,10 +2,10 @@ package com.ldtteam.blockui;
 
 import com.ldtteam.blockui.mod.BlockUI;
 import com.ldtteam.blockui.util.color.IColour;
-import com.mojang.renderpearl.api.pipeline.PrimitiveTopology;
-import com.mojang.renderpearl.api.pipeline.RenderPipeline;
+import com.mojang.blaze3d.pipeline.RenderPipeline;
 import com.mojang.blaze3d.vertex.DefaultVertexFormat;
 import com.mojang.blaze3d.vertex.VertexConsumer;
+import com.mojang.blaze3d.vertex.VertexFormat.Mode;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.navigation.ScreenRectangle;
 import net.minecraft.client.gui.render.TextureSetup;
@@ -36,30 +36,26 @@ public class UiRenderMacros
         .withLocation(BlockUI.resLoc("gui_pos_color_triangles"))
         .withVertexShader("core/position_color")
         .withFragmentShader("core/position_color")
-        .withVertexBinding(0, DefaultVertexFormat.POSITION_COLOR)
-        .withPrimitiveTopology(PrimitiveTopology.TRIANGLES)
+        .withVertexFormat(DefaultVertexFormat.POSITION_COLOR, Mode.TRIANGLES)
         .build();
     /** alpha/blending enabled by default */
     public static final RenderPipeline GUI_POS_TEX_TRIANGLES = RenderPipeline.builder(RenderPipelines.GUI_TEXTURED_SNIPPET)
         .withLocation(BlockUI.resLoc("gui_pos_tex_triangles"))
         .withVertexShader("core/position_tex")
         .withFragmentShader("core/position_tex")
-        .withVertexBinding(0, DefaultVertexFormat.POSITION_TEX)
-        .withPrimitiveTopology(PrimitiveTopology.TRIANGLES)
+        .withVertexFormat(DefaultVertexFormat.POSITION_TEX, Mode.TRIANGLES)
         .build();
     /** alpha/blending enabled by default */
     public static final RenderPipeline GUI_POS_TEX_COLOR_TRIANGLES = RenderPipeline.builder(RenderPipelines.GUI_TEXTURED_SNIPPET)
         .withLocation(BlockUI.resLoc("gui_pos_tex_color_triangles"))
         .withVertexShader("core/position_tex_color")
         .withFragmentShader("core/position_tex_color")
-        .withVertexBinding(0, DefaultVertexFormat.POSITION_TEX_COLOR)
-        .withPrimitiveTopology(PrimitiveTopology.TRIANGLES)
+        .withVertexFormat(DefaultVertexFormat.POSITION_TEX_COLOR, Mode.TRIANGLES)
         .build();
     /** alpha/blending enabled by default */
     public static final RenderPipeline GUI_POS_COLOR_LINES = RenderPipeline.builder(RenderPipelines.GUI_SNIPPET)
         .withLocation(BlockUI.resLoc("gui_pos_color_lines"))
-        .withVertexBinding(0, DefaultVertexFormat.POSITION_COLOR)
-        .withPrimitiveTopology(PrimitiveTopology.LINES)
+        .withVertexFormat(DefaultVertexFormat.POSITION_COLOR, Mode.DEBUG_LINES)
         .build();
 
     public static void drawLineRectGradient(final GuiGraphicsExtractor ps,

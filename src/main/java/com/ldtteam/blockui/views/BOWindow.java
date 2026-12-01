@@ -207,7 +207,7 @@ public class BOWindow extends View
         {
             return;
         }
-        mc.submit(() -> mc.gui.setScreen(screen));
+        mc.submit(() -> mc.setScreen(screen));
     }
 
     /**
@@ -219,7 +219,7 @@ public class BOWindow extends View
         {
             return;
         }
-        mc.submit(() -> mc.gui.pushScreenLayer(screen));
+        mc.submit(() -> mc.pushGuiLayer(screen));
     }
 
     /**
@@ -429,7 +429,7 @@ public class BOWindow extends View
      */
     public void close()
     {
-        Minecraft.getInstance().gui.popScreenLayer();
+        Minecraft.getInstance().popGuiLayer();
     }
 
     /**

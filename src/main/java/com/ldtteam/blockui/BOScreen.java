@@ -21,7 +21,7 @@ import org.joml.Matrix2f;
 import org.joml.Matrix3x2f;
 import org.joml.Matrix4f;
 import com.mojang.blaze3d.platform.InputConstants;
-import org.lwjgl.sdl.SDLScancode;
+import org.lwjgl.glfw.GLFW;
 
 import java.util.Objects;
 
@@ -60,7 +60,7 @@ public class BOScreen extends Screen
         {
             return;
         }
-        final WindowRenderState windowState = ms.minecraft.gameRenderer.gameRenderState().windowRenderState;
+        final WindowRenderState windowState = ms.minecraft.gameRenderer.getGameRenderState().windowRenderState;
 
         absoluteMouseX = mx;
         absoluteMouseY = my;
@@ -114,12 +114,12 @@ public class BOScreen extends Screen
             final double newMx = calcRelativeX(mx), newMy = calcRelativeY(my);
             final BOGuiGraphics target = new BOGuiGraphics(ms.minecraft, newMs, ms.guiRenderState, (int) newMx, (int) newMy);
 
-            if (window.hasBlurredBackground() && ms.minecraft.gui.screen() == this && target.guiRenderState.firstStratumAfterBlur == Integer.MAX_VALUE)
+            if (window.hasBlurredBackground() && ms.minecraft.screen == this && target.guiRenderState.firstStratumAfterBlur == Integer.MAX_VALUE)
             {
                 target.blurBeforeThisStratum();
             }
 
-            if (window.hasLightbox() && ms.minecraft.gui.screen() == this)
+            if (window.hasLightbox() && ms.minecraft.screen == this)
             {
                 UiRenderMacros.fillGradient(target, 0, 0, framebufferWidth, framebufferHeight, -1072689136, -804253680);
                 // super.extractTransparentBackground(target);
@@ -131,7 +131,7 @@ public class BOScreen extends Screen
             window.draw(target, newMx, newMy);
 
             // Vanilla only draws the IME overlay from the screen's own graphics, not from our nested target.
-            if (ms.minecraft.gui.screen() == this && Pane.getFocus() instanceof final TextField textField && textField.getWindow() == window)
+            if (ms.minecraft.screen == this && Pane.getFocus() instanceof final TextField textField && textField.getWindow() == window)
             {
                 final IMEPreeditOverlay preedit = textField.getPreeditOverlay();
                 if (preedit != null)
@@ -140,7 +140,7 @@ public class BOScreen extends Screen
                 }
             }
 
-            if (ms.minecraft.gui.screen() == this)
+            if (ms.minecraft.screen == this)
             {
                 int debugX = (int) (-x / renderScale) + 3;
                 if (Pane.debugging)
@@ -173,7 +173,7 @@ public class BOScreen extends Screen
 
     @Override // INLINE: partial inline - completely remove any extraction
     public void extractBackground(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float a) {
-        this.minecraft.gui.hud.extractDeferredSubtitles();
+        this.minecraft.gui.extractDeferredSubtitles();
     }
 
     @Override
@@ -181,7 +181,7 @@ public class BOScreen extends Screen
     {
         final int key = event.key();
         // keys without printable representation
-        if (key >= 0 && key < SDLScancode.SDL_SCANCODE_COUNT)
+        if (key >= 0 && key <= GLFW.GLFW_KEY_LAST)
         {
             try
             {

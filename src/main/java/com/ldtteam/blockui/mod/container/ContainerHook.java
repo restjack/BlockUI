@@ -23,7 +23,6 @@ import net.minecraft.tags.TagKey;
 import net.minecraft.world.Container;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.entity.BlockEntity;
-import net.minecraft.world.level.block.entity.BlockEntityTypes;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import java.util.ArrayList;
 import java.util.List;
@@ -70,7 +69,7 @@ public class ContainerHook
                 .getBlockEntity(thing.getBlockPos());
 
             final Container container = worldBlockEntity instanceof Container c ? c :
-                (worldBlockEntity.getType() == BlockEntityTypes.ENDER_CHEST ? integratedServer.getPlayerList()
+                (worldBlockEntity.getType() == BlockEntityType.ENDER_CHEST ? integratedServer.getPlayerList()
                     .getPlayer(integratedServer.getSingleplayerProfile().id())
                     .getEnderChestInventory() : null);
 

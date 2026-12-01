@@ -21,7 +21,6 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntitySpawnReason;
 import net.minecraft.world.entity.EntityType;
-import net.minecraft.world.entity.EntityTypes;
 import org.jetbrains.annotations.Nullable;
 import org.joml.Matrix3x2fStack;
 import org.joml.Quaternionf;
@@ -62,7 +61,7 @@ public class EntityIcon<STATE extends EntityIcon.EntityIconState> extends Pane
         EntityRenderState ers = new EntityRenderState();
         ers.entityType = BuiltInRegistries.ENTITY_TYPE.get(entityName).get().value();
 
-        if (ers.entityType == EntityTypes.MANNEQUIN || ers.entityType == EntityTypes.PLAYER)
+        if (ers.entityType == EntityType.MANNEQUIN || ers.entityType == EntityType.PLAYER)
         {
             // AvatarRenderState is the client-side render-state counterpart for
             // both player and mannequin entities.  The old port deliberately

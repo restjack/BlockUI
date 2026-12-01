@@ -342,9 +342,9 @@ public class TextField extends Pane
     {
         setCursorPosition(text.length());
         cursorBlinkCounter = 0;
-        if (window != null && mc.gui.screen() == window.getScreen())
+        if (window != null && mc.screen == window.getScreen())
         {
-            mc.textInputManager().startTextInput(this);
+            mc.textInputManager().startTextInput();
         }
     }
 
@@ -352,7 +352,7 @@ public class TextField extends Pane
     public void onFocusLost()
     {
         preeditOverlay = null;
-        mc.textInputManager().stopTextInput(this);
+        mc.textInputManager().stopTextInput();
     }
 
     /**
@@ -439,10 +439,10 @@ public class TextField extends Pane
             target.textHighlight(selectionStartX, drawY - 1, selectionEndX, drawY + 1 + mc.font.lineHeight, true);
         }
 
-        if (isFocus() && window != null && mc.gui.screen() == window.getScreen())
+        if (isFocus() && window != null && mc.screen == window.getScreen())
         {
             // Re-assert every frame: a vanilla layer closing above this screen can stop text input while we keep focus.
-            mc.textInputManager().startTextInput(this);
+            mc.textInputManager().startTextInput();
             final TextInputArea area = TextInputArea.from(target.pose(), cursorX, drawY - 1, cursorX + 1, drawY + 1 + mc.font.lineHeight);
             if (preeditOverlay == null)
             {
